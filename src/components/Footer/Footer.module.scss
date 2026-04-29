@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  margin-top: auto;
+  background: $color-accent;
+  color: $color-white;
+  padding: 14px 0;
+  max-height: 140px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  @include container;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'logo contacts'
+    'logo copyright';
+  column-gap: 24px;
+  row-gap: 4px;
+  align-items: center;
+
+  @include mobile {
+    grid-template-columns: auto 1fr;
+    row-gap: 8px;
+  }
+}
+
+.logoBlock {
+  grid-area: logo;
+  align-self: center;
+
+  @include mobile {
+    align-self: start;
+  }
+}
+
+.contacts {
+  grid-area: contacts;
+  justify-self: end;
+  text-align: right;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.line {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-white;
+
+  a {
+    color: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.copyright {
+  grid-area: copyright;
+  justify-self: end;
+  margin-top: 4px;
+  font-size: $font-size-xs;
+  color: rgba($color-white, 0.85);
+
+  @include mobile {
+    margin-top: 2px;
+  }
+}

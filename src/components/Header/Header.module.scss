@@ -1,0 +1,377 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: $color-bg;
+}
+
+.container {
+  @include container;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 80px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+
+  @include tablet {
+    gap: 16px;
+    min-height: 72px;
+  }
+}
+
+.logoLink {
+  flex-shrink: 0;
+}
+
+// --- Desktop navigation ---
+.nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.navList {
+  @include reset-list;
+  display: flex;
+  gap: 44px;
+}
+
+.navLink {
+  font-size: $font-size-base;
+  color: $color-text;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.navLinkActive {
+  color: $color-primary;
+  font-weight: 500;
+}
+
+// --- Right block (desktop only) ---
+.right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-shrink: 0;
+  margin-left: auto;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.limitsDesktop,
+.userDesktop,
+.guestDesktop {
+  display: contents;
+}
+
+// --- Guest panel (desktop) ---
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.registerLink {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: $color-border;
+}
+
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  height: 40px;
+  padding: 0 18px;
+  background: $color-accent-light;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: color.adjust($color-accent-light, $lightness: 6%);
+  }
+}
+
+// --- Limits panel ---
+.limits {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 2px 14px;
+  align-items: center;
+  padding: 8px 16px;
+  background: $color-bg-light;
+  border-radius: $radius-sm;
+  min-width: 200px;
+}
+
+.limitsCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 148px;
+  padding: 8px 14px;
+
+  .limitsRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .limitsUsed,
+  .limitsTotal {
+    text-align: left;
+    font-size: $font-size-md;
+  }
+}
+
+.limitsLoading {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  min-height: 48px;
+}
+
+.limitsRow {
+  display: contents;
+}
+
+.limitsLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  line-height: 1.2;
+}
+
+.limitsUsed {
+  font-size: $font-size-md;
+  font-weight: 700;
+  color: $color-text;
+  text-align: right;
+}
+
+.limitsTotal {
+  font-size: $font-size-md;
+  font-weight: 700;
+  color: $color-accent;
+  text-align: right;
+}
+
+// --- User panel with avatar & logout (desktop) ---
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.userName {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text;
+}
+
+.logoutBtn {
+  @include reset-button;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  margin-top: 2px;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $color-accent 0%, #7cb342 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+// --- Mobile controls (burger + limits) ---
+.mobileControls {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+
+  @include tablet {
+    display: flex;
+  }
+}
+
+// --- Burger ---
+.burger {
+  @include reset-button;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  transition: transform 0.2s ease;
+
+  span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: $color-accent;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+}
+
+.burgerOpen {
+  span {
+    &:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+// --- Mobile dropdown menu ---
+.mobileMenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: $color-bg;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid $color-border-light;
+  padding: 16px 0 20px;
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  @include tablet {
+    display: block;
+  }
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobileNavList {
+  @include reset-list;
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.mobileNavLink {
+  display: block;
+  padding: 10px 0;
+  font-size: $font-size-md;
+  color: $color-text;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.mobileNavLinkActive {
+  color: $color-primary;
+  font-weight: 500;
+}
+
+.mobileActions {
+  @include container;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid $color-border-light;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mobileUserName {
+  font-size: $font-size-base;
+  font-weight: 500;
+}
+
+.mobileLogout,
+.mobileRegister {
+  @include reset-button;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+.mobileLogin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 24px;
+  background: $color-accent-light;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text;
+  margin-left: auto;
+
+  &:hover {
+    background: color.adjust($color-accent-light, $lightness: 6%);
+  }
+}

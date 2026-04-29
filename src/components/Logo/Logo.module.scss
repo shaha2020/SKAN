@@ -1,0 +1,12 @@
+@use '../../styles/variables' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.image {
+  display: block;
+  object-fit: contain;
+}

@@ -1,0 +1,303 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  padding: 40px 0 80px;
+}
+
+.container {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 460px);
+  grid-template-areas:
+    'title card'
+    'illustration card';
+  column-gap: 60px;
+  row-gap: 24px;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'title'
+      'card'
+      'illustration';
+    column-gap: 0;
+    row-gap: 28px;
+    justify-items: center;
+  }
+}
+
+// --- Title ---
+.title {
+  grid-area: title;
+  padding-top: 40px;
+  font-family: $font-family-display;
+  font-weight: 900;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  color: $color-text;
+
+  @include tablet {
+    padding-top: 0;
+    font-size: 28px;
+    justify-self: start;
+    width: 100%;
+  }
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+// --- Illustration ---
+.illustration {
+  grid-area: illustration;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+
+  @include tablet {
+    max-width: 320px;
+    margin-top: 16px;
+  }
+}
+
+// --- Card wrapper ---
+.cardWrap {
+  grid-area: card;
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include tablet {
+    max-width: 420px;
+  }
+}
+
+// --- Lock icon ---
+.lock {
+  position: absolute;
+  width: 78px;
+  height: auto;
+  top: -30px;
+  left: -26px;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+
+  @include tablet {
+    position: static;
+    width: 64px;
+    margin-bottom: -20px;
+    align-self: center;
+    transform: translateY(8px);
+  }
+}
+
+// --- Form card ---
+.card {
+  width: 100%;
+  background: $color-white;
+  border-radius: $radius-md;
+  padding: 36px 40px 28px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+
+  @include tablet {
+    padding: 32px 28px 24px;
+  }
+
+  @include mobile {
+    padding: 28px 20px 22px;
+  }
+}
+
+// --- Tabs ---
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid $color-border-light;
+  margin-bottom: 24px;
+}
+
+.tab {
+  @include reset-button;
+  padding: 10px 0 12px;
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $color-text-muted;
+  text-align: center;
+  position: relative;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.tabActive {
+  color: $color-accent;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: $color-accent;
+  }
+}
+
+// --- Form ---
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-white;
+  font-size: $font-size-base;
+  color: $color-text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: $color-text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.15);
+  }
+}
+
+.inputError {
+  border-color: $color-error;
+  box-shadow: 0 0 0 3px rgba($color-error, 0.12);
+
+  &:focus {
+    border-color: $color-error;
+    box-shadow: 0 0 0 3px rgba($color-error, 0.18);
+  }
+}
+
+.errorText {
+  font-size: $font-size-xs;
+  color: $color-error;
+  text-align: center;
+}
+
+.submit {
+  height: 56px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: $color-white;
+  font-size: $font-size-md;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-top: 4px;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-hover;
+  }
+
+  &:active:not(:disabled) {
+    background: $color-primary-active;
+  }
+
+  &:disabled {
+    background: color.mix($color-primary, $color-white, 55%);
+    cursor: not-allowed;
+  }
+}
+
+.restore {
+  display: inline-block;
+  align-self: center;
+  margin-top: 2px;
+  font-size: $font-size-sm;
+  color: $color-primary;
+  text-decoration: underline;
+
+  &:hover {
+    color: $color-primary-hover;
+  }
+}
+
+.registerStub {
+  padding: 24px 0;
+  text-align: center;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+// --- Social logins ---
+.socials {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.socialsLabel {
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.socialsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-sm;
+  background: $color-white;
+  color: $color-text;
+  font-size: $font-size-xs;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: $color-border;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}

@@ -1,0 +1,67 @@
+// === Официальная палитра «СКАН» ===
+// Основные цвета
+$color-accent: #029491;
+$color-black: #000000;
+$color-white: #ffffff;
+
+// Дополнительные цвета
+$color-tariff-beginner: #ffb64f; 
+$color-accent-light: #7ce3e1;    
+$color-primary: #5970ff;         
+
+// Производные оттенки основной CTA
+$color-primary-hover: #7a8dff;
+$color-primary-active: #3e55d8;
+
+// Текст
+$color-text: $color-black;
+$color-text-secondary: #7a7a7a;
+$color-text-muted: #949494;
+
+// Фоны и разделители
+$color-bg: $color-white;
+$color-bg-light: #f5f5f5;
+$color-bg-card: $color-white;
+$color-border: #c7c7c7;
+$color-border-light: #e8e8e8;
+
+// Статусные
+$color-error: #ff5959;
+$color-success: #5ad07a;
+
+// Цвета тарифов
+$color-tariff-pro: #7ce3e1;
+$color-tariff-promax: $color-black;
+
+// === Typography ===
+$font-family-base: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+$font-family-display: 'Ferry', 'Arial Black', 'Inter', system-ui, sans-serif;
+
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-base: 16px;
+$font-size-md: 18px;
+$font-size-lg: 22px;
+$font-size-xl: 28px;
+$font-size-xxl: 40px;
+$font-size-display: 60px;
+
+// Sizing
+$container-max: 1440px;
+$container-padding: 64px;
+$container-padding-mobile: 16px;
+
+// Radii
+$radius-sm: 5px;
+$radius-md: 10px;
+$radius-lg: 15px;
+
+// Breakpoints
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1440px;
+
+// Z-index
+$z-header: 50;
+$z-modal: 100;

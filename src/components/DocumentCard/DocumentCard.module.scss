@@ -1,0 +1,127 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  box-shadow: 0 4px 18px rgba($color-black, 0.06);
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @include mobile {
+    padding: 18px;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.date {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.sourceLink {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: $color-primary-hover;
+  }
+}
+
+.sourceMuted {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp($font-size-md, 2.5vw, $font-size-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: $color-black;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  background: rgba($color-tariff-beginner, 0.35);
+  color: color.adjust($color-tariff-beginner, $lightness: -42%);
+}
+
+.imageWrap {
+  margin: 0 -4px;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background: $color-bg-light;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.snippet {
+  margin: 0;
+  font-size: $font-size-sm;
+  line-height: 1.55;
+  color: $color-text-secondary;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.readBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-accent;
+  background: rgba($color-accent-light, 0.35);
+  color: $color-accent;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: rgba($color-accent-light, 0.55);
+    border-color: color.adjust($color-accent, $lightness: -6%);
+  }
+}
+
+.readMuted {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.words {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

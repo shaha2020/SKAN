@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wrapStacked {
+  flex-direction: column;
+  gap: 16px;
+
+  .label {
+    font-size: $font-size-md;
+    color: $color-text-muted;
+  }
+}
+
+.spinner {
+  display: inline-block;
+  border: 3px solid rgba($color-primary, 0.25);
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.md {
+  width: 28px;
+  height: 28px;
+}
+
+.lg {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
